@@ -473,3 +473,29 @@ body.sv .lh{display:none}
 .mc .qc b{font-size:15px}.mc .qc span{font-size:13px}
 .mc .hcards{gap:10px;margin:4px 0 8px}.mc .hcards .card{padding:12px;box-shadow:none}
 .mc .hcards .card h2{font-size:15px;margin:0 0 8px}.mc .lks{grid-template-columns:1fr;gap:8px}
+
+/* перевірка й зразок розв'язку */
+.tst{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.tsh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tsh span{font-size:13.5px;color:var(--mu);flex:1 1 200px}
+.tsl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.tsl:empty{display:none}
+.tsl li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;font-size:14.5px;background:var(--sf2);border:1px solid var(--bd)}
+.tsl li>div{flex:1;min-width:0}
+.tsl li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:1px}
+.tsl li b svg{width:12px;height:12px;stroke-width:3}
+.tsl li.ok b{background:var(--ok)}.tsl li.bad b{background:var(--er)}
+.tsl li.old{color:var(--mu);font-size:14px}
+.tsl em{display:block;font-style:normal;color:var(--er);font-size:13.5px;margin-top:2px}
+.tsl details summary{cursor:pointer;font-size:13px;color:var(--ac);margin-top:2px}.tsl pre{font-size:12.5px;max-height:220px;margin:6px 0 0;background:var(--cn)}
+.hints details.lk{opacity:.55}.hints details.lk summary{cursor:not-allowed;color:var(--mu)}
+.sol>summary{color:var(--ok)!important}
+
+/* крок 1: виправ помилки */
+.fx{border-left:4px solid var(--er)}
+.fx .sh,.fxl .sh{margin-top:2px!important}
+.stp{margin:0;font-size:13.5px;font-weight:600;color:var(--mu)}
+.fx .fxt{margin:6px 0 0;font-size:15.5px;line-height:1.55}
+.stp.ok{display:flex;align-items:center;gap:6px;color:var(--ok);margin-bottom:6px}.stp.ok svg{width:15px;height:15px}
+.fx .tsh{margin-top:12px}
+.fxm{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--er) 11%,transparent)}
+.fxl{opacity:.7}.fxl .sh{display:flex;align-items:center;gap:8px}.fxl .sh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#fxRun svg{fill:none;stroke:currentColor;stroke-width:2}

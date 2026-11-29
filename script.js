@@ -466,7 +466,7 @@ $('#dl').onclick=()=>{
  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Файл збережено');
 };
-$('#reset').onclick=()=>{if(!confirm('Повернути початковий код уроку? Твої зміни буде втрачено.'))return;store.del(codeKey(cur));files=starterFiles(cur);file=0;loadEditor();toast('Код скинуто')};
+$('#reset').onclick=()=>{if(!confirm('Повернути початковий код уроку? Твої зміни буде втрачено.'))return;store.del(codeKey(cur));files=starterFiles(cur);file=0;loadEditor();if(L().fix&&!done.includes(cur)&&store.get(fxKey(cur),0)){store.del(fxKey(cur));renderLesson();setTab('tk')}toast('Код скинуто')};
 /* ---------- консоль ---------- */
 const con=$('#con');
 const CON={
@@ -558,7 +558,7 @@ function preloadPy(){
  setTimeout(attempt,1200);
 }
 /* Модулі емулятора tkinter/turtle лежать у папці py/ і вантажаться разом із Python */
-const PYMODS=['_lpbridge.py','_lp.py','turtle.py','tkinter/__init__.py','tkinter/constants.py','tkinter/messagebox.py','tkinter/simpledialog.py','tkinter/font.py','tkinter/filedialog.py','tkinter/colorchooser.py','tkinter/ttk.py'];
+const PYMODS=['_lpbridge.py','_lp.py','_lpcheck.py','turtle.py','tkinter/__init__.py','tkinter/constants.py','tkinter/messagebox.py','tkinter/simpledialog.py','tkinter/font.py','tkinter/filedialog.py','tkinter/colorchooser.py','tkinter/ttk.py'];
 let modsP=null;
 function loadPy(){
  if(pyP)return pyP;
@@ -612,6 +612,7 @@ async function runCode(src){
   const q=LP.queue;LP.queue=[];q.forEach(x=>LP.emit(x));
   TK.focusFirst();
   R.ui();
+  if(!src&&fxPending(cur))setTimeout(()=>fixCheck(true),40);
  }
 }
 function stopCode(){
@@ -1313,11 +1314,62 @@ function evalChecks(fromEdit){
  });
  if(fromEdit&&all&&!chkAll&&!done.includes(cur)){done=done.concat(cur);store.set('done',done);renderNav();
   const m=$('#mark');if(m){m.classList.add('done');m.setAttribute('aria-pressed','true');m.innerHTML=CHECK+'Виконано'}
-  toast('Усі вимоги виконано — урок завершено!')}
+  toast('Усі вимоги виконано — урок завершено!');const so=$('#sol');if(so){const o=so.open;so.outerHTML=solHTML(l);if(o)$('#sol').open=true;document.querySelectorAll('#sol [data-sc]').forEach(b=>b.onclick=()=>copyText([].concat(l.sol)[+b.dataset.sc]).then(()=>toast('Код скопійовано')))}}
  chkAll=all;
 }
 /* приклади уроку: exs — кілька маленьких програм {t: назва, d: опис, c: код}; ex — один приклад (старий формат) */
 const EXS=l=>l.exs||[{c:l.ex||''}];
+/* ---------- зразок розв'язку і додаткові завдання ---------- */
+function solHTML(l){
+ if(!l.sol)return '';
+ const d=done.includes(cur),s=[].concat(l.sol);
+ return '<details class="more sol" id="sol"><summary>Зразок розв\'язку</summary>'+(d?'<p class="hint">Порівняй зі своїм кодом. Правильних розв\'язків може бути кілька'+(s.length>1?' — ось '+s.length+' різні':'')+'.</p>'+s.map((c,k)=>'<div class="exh"><h4>'+(s.length===2?['Простіше рішення','Складніше рішення'][k]:s.length>1?'Спосіб '+(k+1):'')+'</h4><div class="acts"><button class="btn" data-sc="'+k+'">Копіювати</button></div></div><pre><code>'+hlPy(c)+'</code></pre>').join(''):'<p class="hint">З\'явиться, коли виконаєш усі обов\'язкові вимоги. Спершу спробуй сам — і скористайся підказками.</p>')+'</details>';
+}
+/* ---------- крок 1: виправ помилки в заготовці → крок 2: доробити програму ----------
+   fix: {t: що вже вміє програма, n: скільки помилок, io: що виведе після виправлення,
+         i: дані для input(), o: що має бути у виведенні, x: правила для коду,
+         g: віконна програма / turtle — перевіряється лише запис і правила, l: рядки з помилками} */
+const fxKey=i=>'fx:'+i;
+const fxPending=i=>{const l=LESSONS[i];return !!(l&&l.fix)&&!shared&&!done.includes(i)&&!store.get(fxKey(i),0)};
+const fxNorm=s=>String(s).toLowerCase().replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n');
+const fxHas=(p,out)=>p instanceof RegExp?p.test(out):fxNorm(out).includes(fxNorm(p));
+const FXI='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>';
+const LOCKI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const nBug=n=>n+' '+(n===1?'помилку':n<5?'помилки':'помилок');
+function fixHTML(l){
+ const f=l.fix;
+ return '<div class="card fx"><p class="stp">Крок 1 з 2</p><h3 class="sh">Виправ '+nBug(f.n)+'</h3><p class="fxt">'+f.t+'</p>'+
+ (f.io?'<h3 class="sub">'+(f.g?'Після виправлення':'Після виправлення програма виведе')+'</h3><pre class="io">'+esc(f.io)+'</pre>':'')+
+ '<div class="tsh"><button class="btn pr" id="fxRun">'+FXI+'Перевірити</button><span>Виправляй код у редакторі й запускай. Коли програма запрацює, відкриється крок 2.</span></div>'+
+ '<p class="fxm" id="fxMsg" hidden></p>'+
+ (f.l?'<div class="hints"><details><summary>Де шукати?</summary><p>У початковому коді помилки в рядках: '+f.l.join(', ')+'.</p></details></div>':'')+
+ '</div><div class="card fxl"><p class="stp">Крок 2 з 2</p><h3 class="sh">'+LOCKI+'Доробити програму</h3><p class="hint">Відкриється, коли програма запрацює без помилок.</p></div>';
+}
+let fixing=false;
+async function fixCheck(quiet){
+ const l=L(),f=l.fix;if(!f||fixing||!fxPending(cur))return;
+ fixing=true;const b=$('#fxRun');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>Перевіряю…'}
+ let msg='';
+ try{
+  await loadPy();
+  const raw=files[0]?files[0][1]:'',c=noComments(raw);
+  if(f.g){py.globals.set('_fx_src',raw);msg=String(py.runPython('import _lpcheck\n_lpcheck.syntax(_fx_src)'))}
+  else{
+   py.globals.set('_lpc_payload',JSON.stringify({code:raw,tests:[{i:f.i||[],seed:7}]}));
+   const r=JSON.parse(py.runPython('import _lpcheck\n_lpcheck.run(_lpc_payload)'))[0],out=r.out.replace(/\x01[^\x02]*\x02?/g,'');
+   if(r.err)msg=r.err;else if(!(f.o||[]).every(p=>fxHas(p,out)))msg='Програма запускається, але виводить не те, що треба. Порівняй з прикладом вище.';
+  }
+  if(!msg&&f.x&&!autoTest(f.x,c,files,raw))msg='Програма запускається, але ще не всі помилки виправлено. Перечитай код рядок за рядком.';
+ }catch(e){msg=quiet?'':'Не вдалося запустити перевірку. Перевір інтернет.'}
+ fixing=false;
+ if(!msg&&fxPending(cur)){store.set(fxKey(cur),1);renderLesson();setTab('tk');toast('Помилки виправлено! Тепер доробимо програму');return}
+ const m=$('#fxMsg');if(m&&msg){m.hidden=false;m.textContent=msg}
+ const bb=$('#fxRun');if(bb){bb.disabled=false;bb.innerHTML=FXI+'Перевірити'}
+}
+function fixBind(){const b=$('#fxRun');if(b)b.onclick=()=>fixCheck(false)}
+/* хто вже почав урок до появи кроку 1 — одразу бачить завдання */
+try{if(!store.get('fxm',0)){LESSONS.forEach((l,i)=>{const v=store.get(codeKey(i),null);if(!l.fix||!v||!v.length)return;
+ if(noComments(v[0][1]).split('\n').filter(s=>s.trim()).length>2)store.set(fxKey(i),1);else store.del(codeKey(i))});store.set('fxm',1)}}catch(e){}
 function renderLesson(){
  const l=L(),d=done.includes(cur);
  $('#lesson').innerHTML=
@@ -1330,12 +1382,12 @@ function renderLesson(){
  (l.err?'<details class="more"><summary>Часті помилки</summary><ul>'+l.err.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'</div>'+
  '<button class="btn pr tonext" id="toTask">До завдання →</button></div>'+
  '<div class="lp" id="p-tk" role="tabpanel" aria-labelledby="t-tk">'+
- '<div class="card task"><p class="tq">'+esc(l.task)+'</p>'+
+ (fxPending(cur)?fixHTML(l):'')+'<div class="card task"'+(fxPending(cur)?' hidden':'')+'>'+(l.fix&&!shared?'<p class="stp ok">'+CHECK+'Помилки виправлено · Крок 2 з 2</p>':'')+'<p class="tq">'+esc(l.task)+'</p>'+
  (l.io?'<h3 class="sub">Як має працювати</h3><pre class="io">'+esc(l.io)+'</pre>':'')+
  '<h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' class="au" title="Перевіряється автоматично"':' class="tc" title="Зараховується під час здачі роботи, перевіряє вчитель"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+x+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">'+(/^Роботу здано/.test(x)?'після здачі':'перевіряє вчитель')+'</small>')+'</span></label></li>').join('')+'</ul>'+
   (l.hints?'<div class="hints">'+l.hints.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary><p>'+h+'</p></details>').join('')+'</div>':'')+
-  (l.note?'<p class="hint">'+l.note+'</p>':'')+'</div>'+
+  (l.note?'<p class="hint">'+l.note+'</p>':'')+solHTML(l)+'</div>'+
  ((cur===15||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(Object.assign({},q,{d:'Перевір себе: '+q.d}))).join(''):'')+
  (cur===N-1&&COURSE.g===8?'<a class="card promo nx" href="'+COURSE.other.url+'"><span class="pt"><small>Курс 8 класу пройдено</small><b>Продовжити в 9 класі</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
  (cur===N-1?$('#promo').outerHTML.replace(' id="promo"','').replace('card promo','card promo sm'):'')+
@@ -1343,12 +1395,13 @@ function renderLesson(){
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?CHECK+'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr" id="next">'+(cur===N-1?'На головну →':'Далі →')+'</button></div></div>';
  setTab(tabs[cur]||'th',true);
- $('#toTask').onclick=()=>setTab('tk');
+ $('#toTask').onclick=()=>setTab('tk');fixBind();
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
  document.querySelectorAll('#p-th [data-run]').forEach(b=>b.onclick=()=>runCode(EXS(l)[+b.dataset.run].c));
  document.querySelectorAll('#p-th [data-cp]').forEach(b=>b.onclick=()=>copyText(EXS(l)[+b.dataset.cp].c).then(()=>toast('Приклад скопійовано'),()=>toast('Не вдалося скопіювати')));
  chkAll=false;evalChecks(false);
+ document.querySelectorAll('#sol [data-sc]').forEach(b=>b.onclick=()=>copyText([].concat(l.sol)[+b.dataset.sc]).then(()=>toast('Код скопійовано'),()=>toast('Не вдалося скопіювати')));
  pgzUI(l);
 }
 function pgzUI(l){

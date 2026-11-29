@@ -2,7 +2,7 @@
    Сторінка курсу: спершу мережа (щоб після оновлення на GitHub учні одразу
    отримали нову версію), без мережі — збережена копія.
    Pyodide і шрифти: з кешу (їхні адреси містять версію й не змінюються). */
-const VERSION = '2026-11-26-grade2';
+const VERSION = '2026-11-29-fix';
 // курси 8 і 9 класу на одному домені — у кожного свій кеш сторінки
 const SCOPE_ID = new URL(self.registration.scope).pathname.replace(/\W+/g, '');
 const SHELL = 'lp-shell-' + SCOPE_ID + '-' + VERSION;   // сторінка, маніфест, іконки
@@ -13,7 +13,7 @@ const SHELL_FILES = [
   'lessons.js',
   'script.js',
   'snow.js',
-  'py/_lpbridge.py', 'py/_lp.py', 'py/turtle.py',
+  'py/_lpbridge.py', 'py/_lp.py', 'py/_lpcheck.py', 'py/turtle.py',
   'py/tkinter/__init__.py', 'py/tkinter/constants.py', 'py/tkinter/messagebox.py',
   'py/tkinter/simpledialog.py', 'py/tkinter/font.py', 'py/tkinter/filedialog.py',
   'py/tkinter/colorchooser.py', 'py/tkinter/ttk.py',
