@@ -1476,7 +1476,6 @@ function renderHome(){
  const started=done.length>0||cur>0||store.get('started',false);
  $('#startTx').textContent=started?'Продовжити: урок '+numIn(cur):'Почати навчання';
  const p=Math.round(done.length/N*100);
- $('#hpr').hidden=!done.length;$('#hprTx').textContent=(store.get('name','')?store.get('name','').split(' ')[0]+', пройдено ':'Пройдено ')+done.length+' з '+N+' уроків';$('#hprBar').style.width=p+'%';
  /* програма курсу: етапи з прогресом; у кожного уроку — що учень створить */
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
  const st=COURSE.stages||[[COURSE.title,'start',0,N-1]];
@@ -1515,7 +1514,7 @@ function route(){
  const c=isCourse();
  document.body.classList.toggle('home',!c);
  snowSync();
- if(!c){renderHome();if(!homeSeen){homeSeen=true;setTimeout(()=>$('.art').classList.add('done'),7496)}}
+ if(!c)renderHome();
  else{store.set('started',true);preloadPy()}
  window.scrollTo(0,0);
 }
@@ -1523,7 +1522,6 @@ function openCourse(i){if(i!==undefined&&i!==cur)go(i);if(isCourse())route();els
 function showHome(){if(isCourse()||shared)history.pushState(null,'',location.pathname+location.search);route()}
 $('#start').onclick=()=>openCourse();
 $('#mods').onclick=e=>{const b=e.target.closest('.ml');if(b){hideSide();openCourse(+b.dataset.i)}};
-$('#toProg').onclick=e=>{e.preventDefault();$('#program').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#logo').onclick=showHome;$('#homeBtn').onclick=showHome;
 addEventListener('popstate',route);addEventListener('hashchange',route);
 /* ---------- перемикач класу ---------- */
