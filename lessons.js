@@ -421,3 +421,328 @@ const AUTO={
  15:[(c,f)=>/^\s*(import\s+grades|from\s+grades\s+import)/m.test(M(f)),(c,f)=>(M(f).match(/^\s*assert\s/gm)||[]).length>=6,(c,f)=>[3,4,6,7,9,10].filter(n=>new RegExp('level\\(\\s*'+n+'\\s*\\)').test(M(f))).length>=4,(c,f)=>!/mark\s*<=\s*10\b/.test(G(f))&&/def\s+level/.test(G(f)),(c,f)=>/if\s+(not\s+\w+|len\(\s*\w+\s*\)\s*==\s*0)/.test(G(f)),(c,f)=>/__name__/.test(G(f))],
  16:[(c,f,raw)=>/^#.{8,}/.test(raw.trimStart()),/on_key_down|keyboard\./,[/Actor\(/,/\.append\(|\[\s*Actor\(/],/screen\.draw\.text/,[/space/i,/Гру закінчено|game.?over/i],/\w*(speed|швидк)\w*\s*[+*]=|\+=\s*0?\.\d/i,null]
 };
+
+/* Сильніші підказки для тих, кому важко почати: p — план дій, k — каркас коду з пропусками ___. */
+const HX={
+0:{p:[`Під <code>if</code> допиши <code>else:</code> і з відступом — пораду для тих, хто програмує 5 годин і більше.`,`Після розгалуження (без відступу): <code>total = 0</code>.`,`Цикл <code>for week in range(1, 5):</code> — у тілі <code>total += hours</code> і виведення тижня.`],
+k:`name = input("Ім'я: ")
+hours = int(input("Годин програмування на тиждень: "))
+print(f"Вітаємо в студії, {name}!")
+if hours < 5:
+    print("Порада: додай ще годину — і прогрес буде помітніший.")
+___:
+    print("Порада: ___")
+total = 0
+for week in range(1, ___):
+    total += ___
+    print(f"Тиждень {week}: {___} год")`},
+1:{p:[`До циклу створи <code>yellow = 0</code>.`,`У циклі до <code>if</code> додай <code>else:</code> — <code>yellow += 1</code>.`,`Після циклу виведи обидві кількості.`,`Хто починає — <code>random.choice(["Сині", "Жовті"])</code>.`],
+k:`import random
+count = int(input("Скільки учасників? "))
+blue = 0
+yellow = ___
+for i in range(count):
+    name = input("Ім'я: ")
+    team = random.choice(["Сині", "Жовті"])
+    print(name, "→", team)
+    if team == "Сині":
+        blue += 1
+    else:
+        ___ += 1
+print(f"Синіх: {blue}, Жовтих: {___}")
+print("Матч починають:", random.___(["Сині", "Жовті"]))`},
+2:{p:[`До циклу: <code>connected = False</code>.`,`У циклі одразу після input: якщо <code>text == ""</code> — повідомлення і <code>continue</code>.`,`Коли пароль правильний — <code>connected = True</code> перед <code>break</code>.`,`Після циклу: <code>if not connected:</code> — «Мережу заблоковано» і цикл <code>for sec in range(5, 0, -1)</code>.`],
+k:`PASSWORD = "Lider2026"
+tries = 0
+connected = False
+while tries < 3:
+    text = input("Пароль: ")
+    if text == ___:
+        print("Порожній пароль не рахується")
+        ___
+    if text == PASSWORD:
+        print("Підключено!")
+        connected = ___
+        break
+    tries += 1
+    print("Неправильно. Залишилось спроб:", 3 - tries)
+if not ___:
+    print("Мережу заблоковано")
+    for sec in range(5, 0, ___):
+        print(sec, "с")`},
+3:{p:[`Після виведення графіка запитай: <code>sick = input("Хто захворів? ")</code>.`,`Перевір: <code>if sick in duty:</code>.`,`Якщо так: запитай заміну, знайди <code>pos = duty.index(sick)</code>, зроби <code>duty[pos] = new</code> і виведи графік ще раз (той самий цикл).`,`<code>else</code> — повідом, що такого учня немає.`],
+k:`days = ["Пн", "Вт", "Ср", "Чт", "Пт"]
+duty = ["Оля", "Петро", "Іра", "Даня", "Соня"]
+for i in range(len(days)):
+    print(days[i], "—", duty[i])
+sick = input("Хто захворів? ")
+if sick ___ duty:
+    new = input("Хто замінить? ")
+    pos = duty.index(___)
+    duty[pos] = ___
+    for i in range(len(days)):
+        print(days[i], "—", duty[i])
+else:
+    print(sick, "немає в графіку")`},
+4:{p:[`«додати»: перед <code>append</code> перевір <code>if thing not in things:</code>, інакше — «Ця річ уже є».`,`Нова гілка <code>elif command == "прибрати":</code> — якщо річ є, <code>things.remove(thing)</code>, інакше «Такої речі немає».`,`«показати»: <code>", ".join(sorted(things))</code>.`,`Наприкінці <code>else:</code> — список команд.`],
+k:`things = []
+while True:
+    command = input("Команда: ")
+    if command == "кінець":
+        break
+    elif command == "додати":
+        thing = input("Річ: ")
+        if thing ___ in things:
+            things.append(thing)
+            print("Додано")
+        else:
+            print("Ця річ уже є")
+    elif command == "___":
+        thing = input("Річ: ")
+        if thing in things:
+            things.___(thing)
+            print("Прибрано")
+        else:
+            print("Такої речі немає")
+    elif command == "показати":
+        print("Речей:", len(things), "—", ", ".join(___(things)))
+    ___:
+        print("Невідома команда. Є команди: додати, прибрати, показати, кінець")`},
+5:{p:[`Створи три змінні: <code>warm = 0</code>, <code>cold = 0</code> (індекси) і <code>frost = 0</code> (лічильник).`,`Цикл <code>for i in range(len(temps)):</code>.`,`Якщо <code>temps[i] &gt; temps[warm]</code> — запам'ятай <code>warm = i</code>. Так само для cold з <code>&lt;</code>.`,`Якщо <code>temps[i] &lt; 0</code> — <code>frost += 1</code>.`,`Виведи <code>days[warm]</code> і <code>temps[warm]</code>, так само для cold, і frost.`],
+k:`# ... середня температура без змін ...
+warm = 0
+cold = 0
+frost = 0
+for i in range(len(temps)):
+    if temps[i] > temps[warm]:
+        warm = ___
+    if temps[i] ___ temps[cold]:
+        cold = i
+    if temps[i] < ___:
+        frost += 1
+print(f"Найтепліше: {days[warm]} ({temps[warm]} °C)")
+print(f"Найхолодніше: {days[___]} ({temps[___]} °C)")
+print("Днів з морозом:", ___)`},
+6:{p:[`До циклів: <code>swaps = 0</code>.`,`Під обміном часів додай такий самий рядок для <code>names</code> і <code>swaps += 1</code>.`,`У рейтингу виводь <code>i + 1</code>, ім'я і час.`,`Призери — <code>names[0]</code>, <code>names[1]</code>, <code>names[2]</code>.`],
+k:`names = ["Оля", "Петро", "Соня", "Даня", "Марко"]
+times = [9.1, 9.5, 8.4, 10.2, 8.7]
+swaps = 0
+for i in range(len(times) - 1):
+    for j in range(len(times) - 1 - i):
+        if times[j] > times[j + 1]:
+            times[j], times[j + 1] = times[j + 1], times[j]
+            names[j], names[j + 1] = names[___], names[___]
+            swaps += ___
+for i in range(len(times)):
+    print(f"{i + ___}. {names[i]} — {times[i]} с")
+print("Призери:", names[0] + ",", names[___] + ",", names[___])
+print("Обмінів:", swaps)`},
+7:{p:[`Перетвори запит на малі літери: <code>input(...).lower()</code>.`,`<code>found = 0</code> до циклу.`,`Цикл за індексами: <code>for i in range(len(items)):</code>; умова <code>word in items[i].lower()</code>.`,`Виведи <code>i + 1</code> і річ, збільш found.`,`Після циклу: якщо found 0 — «Нічого не знайдено», інакше кількість.`],
+k:`word = input("Що шукаєш? ").___()
+found = 0
+for i in range(len(items)):
+    if word in items[i].___():
+        print(f"{i + 1}. {items[i]}")
+        found += ___
+if found == ___:
+    print("Нічого не знайдено")
+else:
+    print("Знайдено:", found)`},
+8:{p:[`Функція <code>arrow(x, y, angle)</code>: перейти в точку, <code>setheading(angle)</code>, зелена лінія <code>forward(40)</code> і два короткі відрізки — вістря.`,`Функція <code>area(w, h)</code> повертає <code>w * h</code>.`,`Ще два виклики <code>room</code> (разом 4) з назвами.`,`Два виклики <code>arrow</code>.`,`<code>total = 0</code> і чотири рази <code>total += area(...)</code>, потім print.`],
+k:`def arrow(x, y, angle):
+    t.penup()
+    t.goto(x, y)
+    t.setheading(___)
+    t.pendown()
+    t.color("green")
+    t.forward(40)
+    t.left(150)
+    t.forward(15)
+    t.backward(15)
+    t.right(300)
+    t.forward(15)
+    t.color("black")
+
+def area(w, h):
+    return ___ * ___
+
+room(-200, 0, 120, 80, "Каб. 11")
+room(-60, 0, 120, 80, "Каб. 12")
+room(-200, -160, 120, 80, "___")
+room(___, -160, 120, 80, "Каб. 14")
+arrow(80, -40, 0)
+arrow(-220, -40, ___)
+total = 0
+total += area(120, 80)
+# ... ще три рядки total += area(...)
+print("Загальна площа кабінетів:", ___, "кв. пікселів")`},
+9:{p:[`Створи прапорці до циклу: <code>has_digit</code>, <code>has_upper</code>, <code>has_lower</code>, <code>has_special</code> — усі <code>False</code>.`,`У циклі по символах: <code>ch.isdigit()</code>, <code>ch.isupper()</code>, <code>ch.islower()</code>, <code>ch in "!@#$%&amp;*"</code>.`,`Після циклу за кожен прапорець <code>score += 1</code>; якщо логін у паролі — <code>score -= 1</code>.`,`Оцінка через if/elif/else.`,`Поради: <code>if not has_upper: print(...)</code> і т. д.`],
+k:`has_digit = False
+has_upper = False
+has_lower = ___
+has_special = ___
+for ch in password:
+    if ch.isdigit():
+        has_digit = True
+    if ch.___():
+        has_upper = True
+    if ch.islower():
+        has_lower = ___
+    if ch in "!@#$%&*":
+        has_special = True
+if len(password) >= 8:
+    score += 1
+if has_digit:
+    score += 1
+# ... так само для has_upper, has_lower, has_special
+if login.lower() in password.___():
+    score -= 1
+if score <= 2:
+    print("Оцінка: слабкий")
+elif score <= ___:
+    print("Оцінка: середній")
+else:
+    print("Оцінка: надійний")
+if not has_upper:
+    print("Додай велику літеру")
+# ... поради для інших прапорців`},
+10:{p:[`У «видати» першою перевіркою: <code>if title not in books:</code> — «Такої книжки немає»; далі <code>elif books[title] &gt; 0</code>.`,`Гілка «повернути»: якщо книжка є — <code>books[title] += 1</code>.`,`Гілка «додати»: назва, кількість (<code>int</code>), <code>books[title] = count</code>.`,`«список»: <code>for title in sorted(books):</code>.`],
+k:`    elif command == "видати":
+        title = input("Книга: ")
+        if title ___ in books:
+            print("Такої книжки немає")
+        elif books[title] > 0:
+            books[title] -= 1
+            print("Видано. Залишилось:", books[title])
+        else:
+            print("Усі примірники на руках")
+    elif command == "повернути":
+        title = input("Книга: ")
+        if title in books:
+            books[title] ___ 1
+            print("Повернуто. Тепер:", books[title])
+        else:
+            print("Такої книжки немає")
+    elif command == "___":
+        title = input("Книга: ")
+        count = int(input("Скільки примірників? "))
+        books[___] = count
+        print("Додано")
+    elif command == "список":
+        for title in ___(books):
+            print(title, "—", books[title])`},
+11:{p:[`Заміни <code>price = float(text)</code> на <code>try:</code> … <code>except ValueError:</code> — повідомлення і <code>continue</code>.`,`Після try: якщо <code>price &lt; 0</code> — повідомлення і <code>continue</code>.`,`Після підсумку запитай кількість людей.`,`Ділення в <code>try:</code>, а в <code>except ZeroDivisionError:</code> — повідомлення.`],
+k:`total = 0
+count = 0
+while True:
+    text = input("Ціна: ")
+    if text == "кінець":
+        break
+    try:
+        price = float(text)
+    except ___:
+        print("Це не число, повтори")
+        continue
+    if price < ___:
+        print("Ціна не може бути від'ємною")
+        ___
+    total += price
+    count += 1
+print(f"Товарів: {count}, сума: {total} грн")
+people = int(input("На скільки людей поділити? "))
+try:
+    print(f"З кожного: {round(total / people, 2)} грн")
+except ___:
+    print("Людей не може бути 0")`},
+12:{p:[`Перед читанням файлу: <code>counts = {}</code>.`,`У циклі по рядках: <code>line = line.strip()</code>; порожні пропускай.`,`<code>counts[line] = counts.get(line, 0) + 1</code>.`,`Після читання: <code>total = 0</code>, цикл <code>for student in sorted(counts):</code> — виведи ім'я, кількість, додай до total.`,`Виведи total.`],
+k:`counts = {}
+with open("visits.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        line = line.___()
+        if line:
+            counts[line] = counts.get(line, ___) + 1
+print("--- Звіт ---")
+total = 0
+for student in ___(counts):
+    print(student, "—", counts[student])
+    total += counts[___]
+print("Усього відвідувань:", total)`},
+13:{p:[`Функція <code>decrypt()</code> — як encrypt, але зсув з мінусом: <code>-int(key.get())</code>.`,`Функція <code>crack()</code>: рядок <code>lines = ""</code>, цикл <code>for k in range(1, 33):</code>, додавай <code>f"Ключ {k}: {caesar(..., -k)}\\n"</code>.`,`Покажи lines у написі output.`,`Дві нові кнопки з <code>command=decrypt</code> і <code>command=crack</code>.`],
+k:`def decrypt():
+    output.config(text=caesar(entry.get(), ___int(key.get())))
+
+def crack():
+    lines = ""
+    for k in range(1, ___):
+        lines += f"Ключ {k}: {caesar(entry.get(), -k)}\\n"
+    output.config(text=___)
+
+# ... після кнопки «Зашифрувати»:
+Button(window, text="Розшифрувати", command=___).pack(pady=2)
+Button(window, text="Зламати", command=___).pack(pady=2)`},
+14:{p:[`Обгорни обчислення в <code>try:</code> і додай <code>except ValueError:</code> та <code>except ZeroDivisionError:</code> з повідомленням у <code>message</code>.`,`Функція <code>find_u()</code>: U = I · R — запиши результат у <code>u_entry</code>.`,`Функція <code>find_r()</code>: R = U / I — у <code>r_entry</code>.`,`Дві кнопки в рядку 3: column 0 і 2 (або 1 і 2).`],
+k:`def find_u():
+    try:
+        i = float(i_entry.get())
+        r = float(r_entry.get())
+        u_entry.delete(0, END)
+        u_entry.insert(0, round(i ___ r, 2))
+    except ___:
+        message.config(text="Введи числа в потрібні поля")
+
+def find_r():
+    try:
+        u = float(u_entry.get())
+        i = float(i_entry.get())
+        r_entry.delete(0, END)
+        r_entry.insert(0, round(u ___ i, 2))
+    except ValueError:
+        message.config(text="Введи числа в потрібні поля")
+    except ___:
+        message.config(text="Ділення на нуль: струм не може бути 0")
+
+Button(window, text="Знайти U", command=___).grid(row=3, column=1)
+Button(window, text="Знайти R", command=___).grid(row=3, column=2)`},
+15:{p:[`У main.py імпортуй: <code>from grades import average, level</code>.`,`Напиши тести межових оцінок: 3, 4, 6, 7, 9, 10, 12 — <code>assert level(...) == "..."</code>.`,`Додай тест для порожнього списку: <code>assert average([]) == 0</code>.`,`Запусти: який тест упав — там і помилка. Виправ її в grades.py.`],
+k:`from grades import average, level
+
+assert average([10, 8, 9]) == 9.0, "звичайний список"
+assert average([]) == ___, "порожній список"
+assert level(3) == "початковий", "межа 3"
+assert level(4) == "___", "межа 4"
+assert level(9) == "___", "межа 9"
+assert level(10) == "___", "межа 10"
+print("Усі тести пройдено")`},
+16:{p:[`Угорі — коментар з ідеєю гри.`,`Заміни один жолудь на список <code>acorns</code> з кількох <code>Actor("acorn")</code>.`,`Додай <code>lives = 3</code> і <code>speed = 3</code>.`,`У update — цикл <code>for a in acorns:</code>: падіння, зловив — очко і швидкість +0.1, пропустив — мінус життя.`,`У draw: якщо <code>lives == 0</code> — напис «Гру закінчено», інакше гравець, жолуді, рахунок.`,`Функція <code>on_key_down(key)</code> — пробіл перезапускає гру.`],
+k:`# Ідея: ___
+acorns = []
+for i in range(4):
+    a = Actor("acorn")
+    a.pos = (random.randint(40, 760), random.randint(-400, 0))
+    acorns.append(___)
+score = 0
+lives = ___
+speed = 3
+
+def update():
+    global score, lives, speed
+    if lives == 0:
+        return
+    # ... рух гравця без змін ...
+    for a in acorns:
+        a.y += ___
+        if a.colliderect(player):
+            score += 1
+            speed += 0.1
+            a.pos = (random.randint(40, 760), -20)
+        elif a.top > HEIGHT:
+            lives -= ___
+            a.pos = (random.randint(40, 760), -20)
+
+def on_key_down(key):
+    global score, lives, speed
+    if key == keys.SPACE and lives == ___:
+        # поверни score, lives, speed до початкових значень
+        ___`}
+};
+LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});

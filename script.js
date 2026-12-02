@@ -1396,6 +1396,14 @@ function fixBind(){const b=$('#fxRun');if(b)b.onclick=()=>fixCheck(false);fixHin
 /* хто вже почав урок до появи кроку 1 — одразу бачить завдання */
 try{if(!store.get('fxm',0)){LESSONS.forEach((l,i)=>{const v=store.get(codeKey(i),null);if(!l.fix||!v||!v.length)return;
  if(noComments(v[0][1]).split('\n').filter(s=>s.trim()).length>2)store.set(fxKey(i),1);else store.del(codeKey(i))});store.set('fxm',1)}}catch(e){}
+/* підказки до завдання: звичайні (hints) + сильніші для тих, кому важко почати (hx: план дій і каркас коду) */
+function hintsHTML(l){
+ const a=(l.hints||[]).map(h=>['','<p>'+h+'</p>']);
+ if(l.hx){if(l.hx.p)a.push([' · план дій','<ol class="hxp">'+l.hx.p.map(x=>'<li>'+x+'</li>').join('')+'</ol>']);
+  if(l.hx.k)a.push([' · каркас коду','<p>Заміни <code>___</code> на потрібний код.</p><pre class="hxk"><code>'+hlPy(l.hx.k)+'</code></pre>'])}
+ if(!a.length)return '';
+ return '<div class="hints">'+a.map((h,i)=>'<details><summary data-n="'+h[0]+'">Підказка '+(i+1)+h[0]+'</summary>'+h[1]+'</details>').join('')+'</div>';
+}
 function renderLesson(){
  const l=L(),d=done.includes(cur);
  $('#lesson').innerHTML=
@@ -1412,7 +1420,7 @@ function renderLesson(){
  (l.io?'<h3 class="sub">Як має працювати</h3><pre class="io">'+esc(l.io)+'</pre>':'')+
  '<h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' class="au" title="Перевіряється автоматично"':' class="tc" title="Зараховується під час здачі роботи, перевіряє вчитель"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+x+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">'+(/^Роботу здано/.test(x)?'після здачі':'перевіряє вчитель')+'</small>')+'</span></label></li>').join('')+'</ul>'+
-  (l.hints?'<div class="hints">'+l.hints.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary><p>'+h+'</p></details>').join('')+'</div>':'')+
+  hintsHTML(l)+
   (l.note?'<p class="hint">'+l.note+'</p>':'')+solHTML(l)+'</div>'+
  ((cur===15||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
  (cur===N-1&&COURSE.g===8?'<a class="card promo nx" href="'+COURSE.other.url+'"><span class="pt"><small>Курс 8 класу пройдено</small><b>Продовжити в 9 класі</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
