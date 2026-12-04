@@ -746,3 +746,15 @@ def on_key_down(key):
         ___`}
 };
 LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});
+
+/* Для вчителя: відеоуроки Pi-stacja UA до тем курсу. v: [id відео, назва, [перший, останній урок] або [] — поза програмою] */
+const TV={pl:'PLa826ZOGQbFE',t:'Алгоритми та програмування',v:[
+ ['GAGxdgogJp8','Логічні вирази в Python',[2,2]],
+ ['WlbVgbVefhs','Списки в Python. Частина 1',[3,4]],
+ ['58i9GlYUl5I','Списки в Python. Частина 2',[5,7]],
+ ['-h0qjoya-no','Рядки в Python',[9,9]],
+ ['B6wGE_3EZ78','Словники в Python',[10,10]],
+ ['yC_e6byaCsY','Множини в Python',[]],
+ ['FOj1zChA_Pk','Помилки в програмному коді Python',[11,11]],
+ ['2JJu-cjV0Ec','Модульний проєкт мовою Python',[15,16]],
+ ['FiUlsmfYUhQ',"Об'єктно-орієнтоване програмування в Python",[]]]};
