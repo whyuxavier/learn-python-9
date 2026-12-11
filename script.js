@@ -1433,7 +1433,7 @@ function renderLesson(){
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' class="au" title="Перевіряється автоматично"':' class="tc" title="Зараховується під час здачі роботи, перевіряє вчитель"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+x+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">'+(/^Роботу здано/.test(x)?'після здачі':'перевіряє вчитель')+'</small>')+'</span></label></li>').join('')+'</ul>'+
   hintsHTML(l)+
   (l.note?'<p class="hint">'+l.note+'</p>':'')+solHTML(l)+'</div>'+
- ((cur===15||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
+ ((cur===(COURSE.qAt??15)||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
  (cur===N-1&&COURSE.g===8?'<a class="card promo nx" href="'+COURSE.other.url+'"><span class="pt"><small>Курс 8 класу пройдено</small><b>Продовжити в 9 класі</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
  (cur===N-1?$('#promo').outerHTML.replace(' id="promo"','').replace('card promo','card promo sm'):'')+
  '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
@@ -1555,6 +1555,7 @@ const STI={
  game:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg>',
  list:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
  fn:'<svg viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg>',
+ mod:'<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
  file:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 };
 /* окреме посилання на кожен урок: …/#urok-1; старі адреси #8-urok-N і #9-urok-N теж працюють */
