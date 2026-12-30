@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рядки в Python: символи, методи, зрізи — Python, 9 клас</title>
 <meta name="description" content="Рядки в Python: символи, методи, зрізи: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 11 безкоштовного курсу «Python з нуля», 9 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/uroky/riadky-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/lesson/11-strings">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Рядки в Python: символи, методи, зрізи — Python, 9 клас">
 <meta property="og:description" content="Рядки в Python: символи, методи, зрізи: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 11 безкоштовного курсу «Python з нуля», 9 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/uroky/riadky-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/lesson/11-strings">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-9/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Рядки в Python: символи, методи, зрізи","description":"Рядки в Python: символи, методи, зрізи: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 11 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/uroky/riadky-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/uroky/"},{"@type":"ListItem","position":3,"name":"Рядки в Python: символи, методи, зрізи","item":"https://whyuxavier.github.io/learn-python-9/uroky/riadky-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Рядки в Python: символи, методи, зрізи","description":"Рядки в Python: символи, методи, зрізи: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 11 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/lesson/11-strings","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/lesson/"},{"@type":"ListItem","position":3,"name":"Рядки в Python: символи, методи, зрізи","item":"https://whyuxavier.github.io/learn-python-9/lesson/11-strings"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 9 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -79,8 +79,8 @@ print(word.count(&quot;а&quot;), word.find(&quot;мат&quot;))</code></pre>
 <ul><li><code>s.upper</code> без дужок — це сам метод, а не результат.</li>
 <li>Спроба змінити символ: <code>s[0] = "A"</code> — помилка, рядки незмінні.</li>
 <li>Зріз <code>s[1:4]</code> не включає символ з індексом 4.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Цього року кожен учень отримує акаунт у шкільній системі. Половина паролів — «12345678» і «qwerty». Адміністратор просить студію зробити перевірку надійності: програма оцінює пароль і пояснює, що покращити.</p><a class="btn" href="../#urok-11">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="funktsii-turtle-python.html" rel="prev">← Власні функції в Python і бібліотека turtle</a><a href="slovnyky-python.html" rel="next">Словники в Python →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Цього року кожен учень отримує акаунт у шкільній системі. Половина паролів — «12345678» і «qwerty». Адміністратор просить студію зробити перевірку надійності: програма оцінює пароль і пояснює, що покращити.</p><a class="btn" href="../#lesson-11-strings">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="10-functions-and-turtle" rel="prev">← Власні функції в Python і бібліотека turtle</a><a href="12-dictionaries" rel="next">Словники в Python →</a></nav>
 </main>
 </div></body>
 </html>

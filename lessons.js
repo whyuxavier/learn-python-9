@@ -1,5 +1,7 @@
 /* Python з нуля · 9 клас — уроки й автоперевірка  */
 /* Налаштування курсу */
+/* назви уроків в адресах, англійською: lesson/2-break-and-continue і #lesson-2-break-and-continue; порядок — як у LESSONS */
+const SLUGS=["introduction", "random", "break-and-continue", "lists", "list-input-and-output", "list-methods", "sum-min-max", "grade-book", "sorting-lists", "searching-lists", "functions-and-turtle", "strings", "dictionaries", "math-and-datetime", "custom-modules", "pygame-zero-game", "try-except", "files", "caesar-cipher", "grid"];
 const COURSE={g:9,key:'lpy9:',url:'https://whyuxavier.github.io/learn-python-9/',other:{g:8,url:'../learn-python-8/'},
  title:'Списки, рядки, модулі та ігри',zero:true,ver:3,
  stages:[['Старт','start',0,2],['Списки','list',3,9],['Функції й рядки','fn',10,12],['Модулі','mod',13,15],['Бонус','win',16,19]],qAt:15,

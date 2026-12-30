@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Модулі math і datetime у Python — Python, 9 клас</title>
 <meta name="description" content="Модулі math і datetime у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 9 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/uroky/math-datetime-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/lesson/13-math-and-datetime">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Модулі math і datetime у Python — Python, 9 клас">
 <meta property="og:description" content="Модулі math і datetime у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 9 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/uroky/math-datetime-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/lesson/13-math-and-datetime">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-9/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Модулі math і datetime у Python","description":"Модулі math і datetime у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/uroky/math-datetime-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/uroky/"},{"@type":"ListItem","position":3,"name":"Модулі math і datetime у Python","item":"https://whyuxavier.github.io/learn-python-9/uroky/math-datetime-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Модулі math і datetime у Python","description":"Модулі math і datetime у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/lesson/13-math-and-datetime","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/lesson/"},{"@type":"ListItem","position":3,"name":"Модулі math і datetime у Python","item":"https://whyuxavier.github.io/learn-python-9/lesson/13-math-and-datetime"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 9 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -85,8 +85,8 @@ print(&quot;До Нового року днів:&quot;, (new_year - today).days)
 <li><code>from math import ceil</code>, а далі <code>math.ceil(x)</code> — NameError: самої назви math немає.</li>
 <li><code>round</code> замість <code>ceil</code>: 2.3 банки округлиться до 2 — фарби не вистачить.</li>
 <li>Дата з нулями: <code>date(2026, 12, 09)</code> — SyntaxError. Пиши <code>9</code>.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Перед канікулами школа фарбує стіни в кабінеті. Завгосп просить помічника: скільки фарби купити, якщо у стіні кругле вікно, і скільки днів лишилося, щоб устигнути до канікул. Студія не писатиме все з нуля — візьме готові модулі Python.</p><a class="btn" href="../#urok-13">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="slovnyky-python.html" rel="prev">← Словники в Python</a><a href="vlasni-moduli-python.html" rel="next">Власні модулі в Python і тестування програм →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Перед канікулами школа фарбує стіни в кабінеті. Завгосп просить помічника: скільки фарби купити, якщо у стіні кругле вікно, і скільки днів лишилося, щоб устигнути до канікул. Студія не писатиме все з нуля — візьме готові модулі Python.</p><a class="btn" href="../#lesson-13-math-and-datetime">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="12-dictionaries" rel="prev">← Словники в Python</a><a href="14-custom-modules" rel="next">Власні модулі в Python і тестування програм →</a></nav>
 </main>
 </div></body>
 </html>

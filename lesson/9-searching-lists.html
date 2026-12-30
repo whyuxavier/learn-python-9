@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пошук у списку за умовою в Python — Python, 9 клас</title>
 <meta name="description" content="Пошук у списку за умовою в Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 9 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/uroky/poshuk-u-spysku-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/lesson/9-searching-lists">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Пошук у списку за умовою в Python — Python, 9 клас">
 <meta property="og:description" content="Пошук у списку за умовою в Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 9 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/uroky/poshuk-u-spysku-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/lesson/9-searching-lists">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-9/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Пошук у списку за умовою в Python","description":"Пошук у списку за умовою в Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/uroky/poshuk-u-spysku-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/uroky/"},{"@type":"ListItem","position":3,"name":"Пошук у списку за умовою в Python","item":"https://whyuxavier.github.io/learn-python-9/uroky/poshuk-u-spysku-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Пошук у списку за умовою в Python","description":"Пошук у списку за умовою в Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/lesson/9-searching-lists","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/lesson/"},{"@type":"ListItem","position":3,"name":"Пошук у списку за умовою в Python","item":"https://whyuxavier.github.io/learn-python-9/lesson/9-searching-lists"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 9 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -79,8 +79,8 @@ print(&quot;На «Б»:&quot;, &quot;, &quot;.join(found), f&quot;({len(found)}
 <ul><li>Регістр: «Шапка» не знайдеться за словом «шапка» без <code>lower()</code>.</li>
 <li>«Не знайдено» друкується всередині циклу для кожного елемента.</li>
 <li>Порівняння <code>==</code> замість <code>in</code> — шукає лише повний збіг опису.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Шкільне бюро знахідок завалене речами: шапки, пляшки, навушники. Учні щодня питають «а моєї чорної кофти немає?». Студія робить програму пошуку за словом в описі.</p><a class="btn" href="../#urok-9">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="sortuvannia-spysku-python.html" rel="prev">← Сортування списків у Python</a><a href="funktsii-turtle-python.html" rel="next">Власні функції в Python і бібліотека turtle →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Шкільне бюро знахідок завалене речами: шапки, пляшки, навушники. Учні щодня питають «а моєї чорної кофти немає?». Студія робить програму пошуку за словом в описі.</p><a class="btn" href="../#lesson-9-searching-lists">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="8-sorting-lists" rel="prev">← Сортування списків у Python</a><a href="10-functions-and-turtle" rel="next">Власні функції в Python і бібліотека turtle →</a></nav>
 </main>
 </div></body>
 </html>

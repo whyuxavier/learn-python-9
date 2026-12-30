@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сортування списків у Python — Python, 9 клас</title>
 <meta name="description" content="Сортування списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 8 безкоштовного курсу «Python з нуля», 9 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/uroky/sortuvannia-spysku-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/lesson/8-sorting-lists">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Сортування списків у Python — Python, 9 клас">
 <meta property="og:description" content="Сортування списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 8 безкоштовного курсу «Python з нуля», 9 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/uroky/sortuvannia-spysku-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/lesson/8-sorting-lists">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-9/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Сортування списків у Python","description":"Сортування списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 8 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/uroky/sortuvannia-spysku-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/uroky/"},{"@type":"ListItem","position":3,"name":"Сортування списків у Python","item":"https://whyuxavier.github.io/learn-python-9/uroky/sortuvannia-spysku-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Сортування списків у Python","description":"Сортування списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 8 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/lesson/8-sorting-lists","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/lesson/"},{"@type":"ListItem","position":3,"name":"Сортування списків у Python","item":"https://whyuxavier.github.io/learn-python-9/lesson/8-sorting-lists"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 9 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -74,8 +74,8 @@ for i in range(n - 1):
 <ul><li><code>range(n)</code> у внутрішньому циклі — <code>a[j + 1]</code> виходить за межі списку.</li>
 <li>Обмін лише в одному з паралельних списків.</li>
 <li>Порівняння <code>&lt;</code> замість <code>&gt;</code> — порядок виходить навпаки.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Після шкільних змагань з бігу на 60 м результати записали в порядку старту. Щоб нагородити переможців, потрібен рейтинг від найшвидшого. Студія пише програму сортування — і порівнює свою з вбудованою в Python.</p><a class="btn" href="../#urok-8">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="zhurnal-otsinok-python.html" rel="prev">← Практична робота зі списками: журнал оцінок на Python</a><a href="poshuk-u-spysku-python.html" rel="next">Пошук у списку за умовою в Python →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Після шкільних змагань з бігу на 60 м результати записали в порядку старту. Щоб нагородити переможців, потрібен рейтинг від найшвидшого. Студія пише програму сортування — і порівнює свою з вбудованою в Python.</p><a class="btn" href="../#lesson-8-sorting-lists">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="7-grade-book" rel="prev">← Практична робота зі списками: журнал оцінок на Python</a><a href="9-searching-lists" rel="next">Пошук у списку за умовою в Python →</a></nav>
 </main>
 </div></body>
 </html>

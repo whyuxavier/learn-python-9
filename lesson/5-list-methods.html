@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Методи списків у Python — Python, 9 клас</title>
 <meta name="description" content="Методи списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 9 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/uroky/metody-spyskiv-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-9/lesson/5-list-methods">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Методи списків у Python — Python, 9 клас">
 <meta property="og:description" content="Методи списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 9 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/uroky/metody-spyskiv-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-9/lesson/5-list-methods">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-9/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Методи списків у Python","description":"Методи списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/uroky/metody-spyskiv-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/uroky/"},{"@type":"ListItem","position":3,"name":"Методи списків у Python","item":"https://whyuxavier.github.io/learn-python-9/uroky/metody-spyskiv-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Методи списків у Python","description":"Методи списків у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 9 клас.","url":"https://whyuxavier.github.io/learn-python-9/lesson/5-list-methods","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 9 клас","url":"https://whyuxavier.github.io/learn-python-9/","description":"Теорія всіх уроків Python для 9 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 9 клас","item":"https://whyuxavier.github.io/learn-python-9/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-9/lesson/"},{"@type":"ListItem","position":3,"name":"Методи списків у Python","item":"https://whyuxavier.github.io/learn-python-9/lesson/5-list-methods"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 9 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -87,8 +87,8 @@ print(&quot;Впорядковано:&quot;, numbers)</code></pre>
 <ul><li><code>a.remove(x)</code>, коли x немає, — ValueError. Спершу <code>if x in a:</code>.</li>
 <li><code>a = a.sort()</code> — sort нічого не повертає, у a буде None. Пиши просто <code>a.sort()</code>.</li>
 <li><code>join</code> працює лише зі списком рядків.</li></ul>
-<section class="go"><h2>Завдання</h2><p>9-Б іде в похід на два дні. Кожен щось забуває, а список речей на папірці загубили. Студія робить програму-список: додати, прибрати, показати впорядковано — поки не сказали «кінець».</p><a class="btn" href="../#urok-5">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="vvedennia-spyskiv-python.html" rel="prev">← Введення й виведення списків у Python</a><a href="suma-minimum-maksymum-spysku.html" rel="next">Сума, середнє, мінімум і максимум списку в Python →</a></nav>
+<section class="go"><h2>Завдання</h2><p>9-Б іде в похід на два дні. Кожен щось забуває, а список речей на папірці загубили. Студія робить програму-список: додати, прибрати, показати впорядковано — поки не сказали «кінець».</p><a class="btn" href="../#lesson-5-list-methods">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="4-list-input-and-output" rel="prev">← Введення й виведення списків у Python</a><a href="6-sum-min-max" rel="next">Сума, середнє, мінімум і максимум списку в Python →</a></nav>
 </main>
 </div></body>
 </html>
