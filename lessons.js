@@ -5,10 +5,10 @@ const COURSE={g:9,key:'lpy9:',url:'https://whyuxavier.github.io/learn-python-9/'
  stages:[['Старт','start',0,2],['Списки','list',3,9],['Функції й рядки','fn',10,12],['Модулі','mod',13,15],['Бонус','win',16,19]],qAt:15,
  /* самоперевірка наприкінці розділу: тест відкривається в новій вкладці; k — ключ збереження тесту (зірки) */
  checks:[
-  {at:2,u:'https://whyuxavier.github.io/it-maysternia/apps/review8/',t:'Повторення 8 класу: що виведе програма?',d:'Вивід, умови, цикли й вікна tkinter',k:'review8.v1'},
-  {at:9,u:'https://whyuxavier.github.io/it-maysternia/apps/lists/',t:'Списки: що виведе програма?',d:'Індекси, split, sort і пошук у списках',k:'lists.v1'},
-  {at:12,u:'https://whyuxavier.github.io/it-maysternia/apps/strings/',t:'Рядки й словники: що виведе програма?',d:'Функції, зрізи, методи рядків і словники',k:'strings.v1'},
-  {at:15,u:'https://whyuxavier.github.io/it-maysternia/apps/modules/',t:'Модулі: що виведе програма?',d:'math, datetime, random і власні модулі',k:'modules.v1'}
+  {at:2,u:'https://whyuxavier.github.io/it-maysternia/test/review-8/',t:'Повторення 8 класу: що виведе програма?',d:'Вивід, умови, цикли й вікна tkinter',k:'review8.v1'},
+  {at:9,u:'https://whyuxavier.github.io/it-maysternia/test/lists/',t:'Списки: що виведе програма?',d:'Індекси, split, sort і пошук у списках',k:'lists.v1'},
+  {at:12,u:'https://whyuxavier.github.io/it-maysternia/test/strings/',t:'Рядки й словники: що виведе програма?',d:'Функції, зрізи, методи рядків і словники',k:'strings.v1'},
+  {at:15,u:'https://whyuxavier.github.io/it-maysternia/test/modules/',t:'Модулі: що виведе програма?',d:'math, datetime, random і власні модулі',k:'modules.v1'}
  ],
  mk:["анкета нового сезону", "жеребкування турніру", "вхід у гостьовий Wi-Fi", "графік чергувань", "список покупок до свята", "речі для походу", "звіт метеостанції", "журнал оцінок", "рейтинг забігу", "бюро знахідок", "план евакуації", "перевірка пароля", "облік бібліотеки", "помічник ремонту", "тести модуля від ШІ", "власна гра", "каса ярмарку", "журнал гуртка", "шифратор для квесту", "калькулятор закону Ома"]};
 
